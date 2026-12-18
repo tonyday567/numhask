@@ -71,6 +71,7 @@ library
     NumHask.Algebra.Ring
     NumHask.Data.Complex
     NumHask.Data.Integral
+    NumHask.Data.Poly
     NumHask.Data.Positive
     NumHask.Data.Rational
     NumHask.Data.Wrapped
