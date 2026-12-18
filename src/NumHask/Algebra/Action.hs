@@ -12,7 +12,8 @@ module NumHask.Algebra.Action
     (*|),
     DivisiveAction (..),
     (/|),
-    Semimodule, Module,
+    Semimodule,
+    Module,
     TrivialAction (..),
   )
 where
@@ -110,8 +111,8 @@ a /| b = a *| recip b
 -- > c |* (a + b) == (c |* a) + (c |* b)
 -- > a *| zero == zero
 -- > a *| b == b |* a
-
 type Semimodule m = (Distributive (Scalar m), Additive m, MultiplicativeAction m)
+
 type Module m = (Ring (Scalar m), Subtractive m, MultiplicativeAction m)
 
 -- | Scalar self-action for 'Double'.
