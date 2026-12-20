@@ -5,7 +5,7 @@
 -- | Sparse univariate polynomials with canonical nonzero coefficients.
 --
 -- 'Poly' is an arithmetic polynomial in one variable. It is unrelated to the
--- polynomial-functor category in @Circuit.Poly@ and has no fixed term capacity.
+-- uniform-interface vocabulary in @Circuit.Uniform@ and has no fixed term capacity.
 module NumHask.Data.Poly
   ( Poly,
     fromTerms,
