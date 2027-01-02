@@ -77,8 +77,10 @@ instance (P.Ord a, EndoBased a, Integral a, Ring a) => Additive (Ratio a) where
 
   zero = zero :% one
 
-instance (P.Ord a, EndoBased a, Integral a, Ring a) => Subtractive (Ratio a) where
+instance (P.Ord a, EndoBased a, Integral a, Ring a) => Subtraction (Ratio a) where
   negate (x :% y) = negate x :% y
+
+instance (P.Ord a, EndoBased a, Integral a, Ring a) => Subtractive (Ratio a)
 
 instance (P.Ord a, EndoBased a, Integral a, Ring a) => Multiplicative (Ratio a) where
   (x :% y) * (x' :% y') = reduce (x * x') (y * y')

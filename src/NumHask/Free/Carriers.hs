@@ -159,9 +159,11 @@ instance NHA.Additive FieldStar where
   zero = FieldStar 0
   FieldStar a + FieldStar b = FieldStar (a P.+ b)
 
-instance NHA.Subtractive FieldStar where
+instance NHA.Subtraction FieldStar where
   negate (FieldStar a) = FieldStar (P.negate a)
   FieldStar a - FieldStar b = FieldStar (a P.- b)
+
+instance NHA.Subtractive FieldStar
 
 instance NHR.StarSemiring FieldStar where
   star (FieldStar a) = FieldStar (P.recip (1 P.- a))

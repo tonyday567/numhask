@@ -25,6 +25,7 @@ newtype Wrapped a = Wrapped {unWrapped :: a}
       P.Eq,
       P.Ord,
       Additive,
+      Subtraction,
       Subtractive,
       Multiplicative,
       Divisive,

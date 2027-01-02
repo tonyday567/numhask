@@ -24,7 +24,7 @@ where
 
 import Data.Bool (bool)
 import Data.Kind
-import NumHask.Algebra.Additive (Additive (..), Subtractive (..), (-))
+import NumHask.Algebra.Additive (Additive (..), Subtraction (..), Subtractive (..), (-))
 import NumHask.Algebra.Multiplicative
   ( Divisive (..),
     Multiplicative (..),

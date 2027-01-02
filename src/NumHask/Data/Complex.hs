@@ -59,6 +59,7 @@ newtype Complex a = Complex {complexPair :: (a, a)}
     )
   deriving
     ( Additive,
+      Subtraction,
       Subtractive,
       Basis,
       Direction,

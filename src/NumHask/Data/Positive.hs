@@ -47,7 +47,7 @@ import Prelude qualified as P
 --
 -- >>> -1 :: Positive Int
 -- ...
---     • No instance for ‘Subtractive (Positive Int)’
+--     • No instance for ‘Subtraction (Positive Int)’
 --         arising from a use of syntactic negation
 -- ...
 --
@@ -169,7 +169,7 @@ class Monus a where
 -- | A newtype wrapper intended for defining Monus instances by:
 -- "x ∸ y = if x < y then zero else x - y"
 newtype MonusFromOrd a = MonusFromOrd a
-  deriving (Eq, Ord, Additive, Subtractive)
+  deriving (Eq, Ord, Additive, Subtraction, Subtractive)
 
 instance (Ord a, Subtractive a) => Monus (MonusFromOrd a) where
   x ∸ y

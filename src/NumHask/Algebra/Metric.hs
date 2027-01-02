@@ -330,9 +330,11 @@ instance (Additive a) => Additive (EuclideanPair a) where
   (+) = liftA2 (+)
   zero = pure zero
 
-instance (Subtractive a) => Subtractive (EuclideanPair a) where
+instance (Subtractive a) => Subtraction (EuclideanPair a) where
   (-) = liftA2 (-)
   negate = fmap negate
+
+instance (Subtractive a) => Subtractive (EuclideanPair a)
 
 instance
   (Multiplicative a) =>

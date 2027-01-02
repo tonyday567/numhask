@@ -18,6 +18,7 @@ module NumHask
 
     -- * Additive
     Additive (..),
+    Subtraction (..),
     sum,
     accsum,
     Subtractive (..),
@@ -159,6 +160,7 @@ import NumHask.Algebra.Action
   )
 import NumHask.Algebra.Additive
   ( Additive (..),
+    Subtraction (..),
     Subtractive (..),
     accsum,
     sum,

@@ -4,6 +4,7 @@ module NumHask.Algebra.Additive
     Sum (..),
     sum,
     accsum,
+    Subtraction (..),
     Subtractive (..),
   )
 where
@@ -83,18 +84,43 @@ sum = getSum P.. P.foldMap Sum
 accsum :: (Additive a, P.Traversable f) => f a -> f a
 accsum = P.snd P.. mapAccumL (\a b -> (a + b, a + b)) zero
 
--- | or [Subtraction](https://en.wikipedia.org/wiki/Subtraction)
+-- | Law-lite subtraction: an additive group's operations without claiming the
+-- group cancellation laws.
 --
--- > a - a == zero
+-- > a - b == a + negate b
 -- > negate a == zero - a
--- > negate a + a == zero
--- > a + negate a == zero
+--
+-- Group-cancellation laws such as @a - a == zero@ and @a + negate a == zero@
+-- are NOT claimed at this level; they belong to 'Subtractive'.
 --
 -- >>> negate 1
 -- -1
 --
 -- >>> 1 - 2
 -- -1
+--
+-- >>> negate 2 == zero - (2 :: Int)
+-- True
+class (Additive a) => Subtraction a where
+  {-# MINIMAL (-) | negate #-}
+
+  negate :: a -> a
+  negate a = zero - a
+
+  infixl 6 -
+  (-) :: a -> a -> a
+  a - b = a + negate b
+
+-- | or [Subtractive](https://en.wikipedia.org/wiki/Group_(mathematics))
+--
+-- 'Subtractive' is the group-cancellation marker over 'Subtraction': its
+-- methods are the single 'negate' and '(-)' inherited from 'Subtraction', and
+-- its laws claim cancellation:
+--
+-- > a - a == zero
+-- > negate a == zero - a
+-- > negate a + a == zero
+-- > a + negate a == zero
 --
 -- >>> 2 - 2 == (zero :: Int)
 -- True
@@ -107,47 +133,47 @@ accsum = P.snd P.. mapAccumL (\a b -> (a + b, a + b)) zero
 --
 -- >>> 2 + negate 2 == (zero :: Int)
 -- True
-class (Additive a) => Subtractive a where
-  {-# MINIMAL (-) | negate #-}
-
-  negate :: a -> a
-  negate a = zero - a
-
-  infixl 6 -
-  (-) :: a -> a -> a
-  a - b = a + negate b
+class (Subtraction a) => Subtractive a
 
 instance Additive Double where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Double where
+instance Subtraction Double where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Double
 
 instance Additive Float where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Float where
+instance Subtraction Float where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Float
 
 instance Additive Int where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Int where
+instance Subtraction Int where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Int
 
 instance Additive Integer where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Integer where
+instance Subtraction Integer where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Integer
 
 instance Additive Bool where
   (+) = (P.||)
@@ -157,86 +183,108 @@ instance Additive Natural where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Natural where
+instance Subtraction Natural where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Natural
 
 instance Additive Int8 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Int8 where
+instance Subtraction Int8 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Int8
 
 instance Additive Int16 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Int16 where
+instance Subtraction Int16 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Int16
 
 instance Additive Int32 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Int32 where
+instance Subtraction Int32 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Int32
 
 instance Additive Int64 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Int64 where
+instance Subtraction Int64 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Int64
 
 instance Additive Word where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Word where
+instance Subtraction Word where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Word
 
 instance Additive Word8 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Word8 where
+instance Subtraction Word8 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Word8
 
 instance Additive Word16 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Word16 where
+instance Subtraction Word16 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Word16
 
 instance Additive Word32 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Word32 where
+instance Subtraction Word32 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Word32
 
 instance Additive Word64 where
   (+) = (P.+)
   zero = 0
 
-instance Subtractive Word64 where
+instance Subtraction Word64 where
   (-) = (P.-)
   negate = P.negate
+
+instance Subtractive Word64
 
 instance (Additive b) => Additive (a -> b) where
   f + f' = \a -> f a + f' a
   zero _ = zero
 
-instance (Subtractive b) => Subtractive (a -> b) where
+instance (Subtraction b) => Subtraction (a -> b) where
   f - f' = \a -> f a - f' a
   negate f = negate P.. f
+
+instance (Subtractive b) => Subtractive (a -> b)

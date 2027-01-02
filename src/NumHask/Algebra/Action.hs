@@ -19,7 +19,7 @@ module NumHask.Algebra.Action
 where
 
 import Data.Kind (Type)
-import NumHask.Algebra.Additive (Additive (..), Subtractive (..))
+import NumHask.Algebra.Additive (Additive (..), Subtraction (..), Subtractive (..))
 import NumHask.Algebra.Multiplicative (Divisive (..), Multiplicative (..))
 import NumHask.Algebra.Ring (Distributive, Ring)
 import Prelude (Double, Eq, Float, Ord, flip)
@@ -139,7 +139,7 @@ instance DivisiveAction Float where
 newtype TrivialAction a = TrivialAction
   { getTrivialAction :: a
   }
-  deriving (Eq, Ord, Additive, Subtractive, Multiplicative, Divisive)
+  deriving (Eq, Ord, Additive, Subtraction, Subtractive, Multiplicative, Divisive)
 
 instance (Additive a) => AdditiveAction (TrivialAction a) where
   type AdditiveScalar (TrivialAction a) = a

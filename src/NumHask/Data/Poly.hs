@@ -75,8 +75,10 @@ instance (Eq a, Additive a) => Additive (Poly a) where
   Poly left + Poly right = Poly (Map.filter (/= zero) (Map.unionWith (+) left right))
   zero = Poly Map.empty
 
-instance (Eq a, Additive a, Subtractive a) => Subtractive (Poly a) where
+instance (Eq a, Additive a, Subtractive a) => Subtraction (Poly a) where
   negate (Poly coefficients) = Poly (Map.map negate coefficients)
+
+instance (Eq a, Additive a, Subtractive a) => Subtractive (Poly a)
 
 instance (Eq a, Additive a, Multiplicative a) => Multiplicative (Poly a) where
   Poly left * Poly right =
